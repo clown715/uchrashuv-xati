@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сенга битта таклифим бор 💌</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:Georgia,"Times New Roman",serif;color:#fff;background:radial-gradient(circle at 20% 10%,#7a1f4d,#2b0f2e 55%,#12061a);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card{position:relative;z-index:2;width:min(92vw,440px);padding:28px 22px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:28px;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:96vh;overflow:auto}
+.big{font-size:52px;margin-bottom:4px;animation:beat 1.4s infinite}
+h1{font-size:25px;margin:6px 0 10px;line-height:1.25}
+p{font-size:17px;line-height:1.5;margin:0 0 18px;color:#ffe3ee}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:56px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:14px 28px;font-size:18px;transition:transform .15s}
+button:active{transform:scale(.95)}
+.yes{background:linear-gradient(135deg,#ff4d8d,#ff8a5c);color:#fff;box-shadow:0 8px 24px rgba(255,77,141,.5)}
+.no{background:rgba(255,255,255,.15);color:#fff}
+.hidden{display:none}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 0 12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d8d,#ffb36b);transition:width .25s}
+#field{position:relative;height:300px;border-radius:20px;background:rgba(0,0,0,.25);overflow:hidden;touch-action:manipulation;user-select:none}
+.t{position:absolute;font-size:38px;line-height:1;cursor:pointer;animation:pop .25s}
+.info{font-size:15px;color:#ffb3cf;margin:0 0 10px}
+.when{background:rgba(255,255,255,.12);border-radius:18px;padding:16px;margin:0 0 18px;font-size:20px;line-height:1.6}
+.when b{color:#ffd1e3}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes beat{50%{transform:scale(1.15)}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<div class="card" id="c1">
+  <div class="big">💌</div>
+  <h1>Сенга битта таклифим бор</h1>
+  <p>Бугун сен билан кўришмоқчиман. Розимисан?</p>
+  <div class="row">
+    <button class="yes" id="yes">Ҳа 💖</button>
+    <button class="no" id="no">Йўқ</button>
+  </div>
+</div>
+
+<div class="card hidden" id="c2">
+  <h1>Яхши! Лекин олдин кичкина ўйин 😏</h1>
+  <p class="info">8 та юракни тут 💖 — шунда қаерда ва қачон кўришишимизни айтаман. Синган юракка 💔 тегма!</p>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="field"></div>
+  <p class="info" style="margin:10px 0 0" id="cnt">0 / 8</p>
+</div>
+
+<div class="card hidden" id="c3">
+  <div class="big">🎉</div>
+  <h1>Ютдинг!</h1>
+  <div class="when">
+    🕗 Соат <b>20:00</b> дан кейин<br>
+    🌳 <b>Паркда</b> кўришамиз
+  </div>
+  <p>Келишингни айт, мен кутаман 💖</p>
+  <button class="yes" id="send">Бораман ✈️</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const c1=$('c1'),c2=$('c2'),c3=$('c3'),yes=$('yes'),no=$('no');
+
+/* "Йўқ" қочади */
+const noTexts=['Йўқ','Ишонч комилми? 🥺','Бир ўйлаб кўр…','Илтимос 🙏','Яхши-ку, ҳа дегин 😄'];
+let tries=0;
+function dodge(e){
+  if(e)e.preventDefault();
+  tries++;
+  no.textContent=noTexts[Math.min(tries,noTexts.length-1)];
+  no.style.position='fixed';
+  const w=window.innerWidth-no.offsetWidth-16,h=window.innerHeight-no.offsetHeight-16;
+  no.style.left=(8+Math.random()*w)+'px';
+  no.style.top=(8+Math.random()*h)+'px';
+  no.style.zIndex=5;
+  yes.style.transform='scale('+Math.min(1+tries*.12,1.6)+')';
+}
+no.addEventListener('mouseenter',dodge);
+no.addEventListener('touchstart',dodge,{passive:false});
+no.addEventListener('click',dodge);
+
+/* Фон юраклари */
+function hearts(n){
+  const set=['💖','💗','💕','❤️','🌹','✨'];
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=set[Math.floor(Math.random()*set.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(16+Math.random()*28)+'px';
+    h.style.animationDuration=(4+Math.random()*5)+'s';
+    h.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),11000);
+  }
+}
+setInterval(()=>hearts(2),1500);
+
+/* Ўйин */
+const GOAL=8;
+let score=0,timer=null,done=false;
+const field=$('field');
+function upd(){
+  $('fill').style.width=(score/GOAL*100)+'%';
+  $('cnt').textContent=score+' / '+GOAL;
+}
+function spawn(){
+  if(done)return;
+  const bad=Math.random()<0.28;
+  const t=document.createElement('div');
+  t.className='t';
+  t.textContent=bad?'💔':'💖';
+  t.style.left=(Math.random()*(field.clientWidth-50))+'px';
+  t.style.top=(Math.random()*(field.clientHeight-50))+'px';
+  t.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    if(done||t.dataset.x)return;
+    t.dataset.x=1;
+    if(bad){score=Math.max(0,score-1);t.textContent='💥';}
+    else{score++;t.textContent='✨';}
+    upd();
+    setTimeout(()=>t.remove(),200);
+    if(score>=GOAL)win();
+  });
+  field.appendChild(t);
+  setTimeout(()=>t.remove(),bad?1500:1300);
+}
+function startGame(){
+  score=0;done=false;upd();
+  spawn();
+  timer=setInterval(spawn,520);
+}
+function win(){
+  done=true;clearInterval(timer);
+  setTimeout(()=>{c2.classList.add('hidden');c3.classList.remove('hidden');hearts(45)},350);
+}
+
+yes.onclick=()=>{
+  c1.classList.add('hidden');no.style.display='none';
+  c2.classList.remove('hidden');hearts(25);
+  startGame();
+};
+
+$('send').onclick=()=>{
+  const msg='Бораман! 💖 Соат 20:00 дан кейин паркда кўришамиз.';
+  window.open('https://t.me/ccl0wn?text='+encodeURIComponent(msg),'_blank');
+  hearts(30);
+};
+</script>
+</body>
+</html>
